@@ -88,11 +88,15 @@ The multimodal dataset was custom-built in **Blender 3D** using a Bezier centerl
 
 ```text
 Mountain-Vision-Ai/
-├── check.py                        # Fast dataset & directory integrity verification script
-├── train_agent.py                  # Core perception, ROI/HSV/Canny extraction & MDP pipeline
-├── road_geometry.csv               # Synchronized 287-row ground-truth geometry & trajectory dataset
-├── dashcam_frames/                 # Driver-POV RGB image sequence (0014.jpg – 0300.jpg)
-├── Mountain Vision dataset.blend   # Source Blender 3D mountain environment file
+├── train_agent.py                  # Component 1 and 2: data loading, GPS, ROI/HSV/Canny/curvature extraction
+├── bend_predictor.py               # Component 3: bend prediction (work in progress)
+├── check.py                        # Quick check that the CSV and frames folder exist
+├── check_vision.py                 # Runs the vision pipeline, validates it, saves vision_features.csv and mask_check.jpg
+├── road_geometry.csv               # Ground truth: 287 rows of geometry and camera trajectory
+├── vision_features.csv             # Output of check_vision.py: road_geometry.csv plus extracted vision features
+├── mask_check.jpg                  # Visual check of the HSV road mask on sample frames
+├── dashcam_frames/                 # Driver-POV RGB frames (frame_0014.jpg to frame_0300.jpg), 1920x720
+├── Mountain Vision dataset.blend   # Source Blender 3D mountain road environment
 └── README.md                       # Project documentation
 ```
 
